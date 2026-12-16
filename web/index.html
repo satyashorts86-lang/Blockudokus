@@ -33,10 +33,10 @@ nav{background:var(--panel)}
 </head>
 <body>
 <style>
-#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:620px;margin:0 auto}
+#app{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;max-width:620px;margin:0 auto}
 .view{flex:1;display:none;flex-direction:column;overflow-y:auto;padding:calc(var(--safe-t) + 14px) 18px 18px}
 .view.on{display:flex}
-.bg-dots{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 55% at 50% 35%,#000,transparent)}
+.bg-dots{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 55% at 50% 35%,#000,transparent)}
 nav{display:flex;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);padding-bottom:var(--safe-b)}
 nav button{flex:1;padding:10px 0 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--mute)}
 nav button.on{color:var(--acc)}
@@ -93,7 +93,7 @@ nav svg{width:26px;height:26px}
 .c.alt{background:var(--cell2)}
 .c:nth-child(9n+4),.c:nth-child(9n+7){box-shadow:inset 0 0 0 .5px var(--line),inset 2px 0 0 var(--line)}
 .c.r3{border-top:2px solid var(--line)}
-.blk{position:absolute;inset:2px;border-radius:22%;background:linear-gradient(145deg,var(--b2),var(--b1) 60%,color-mix(in srgb,var(--b1) 70%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.25),0 3px 10px -2px color-mix(in srgb,var(--glow) 70%,transparent)}
+.blk{position:absolute;top:2px;right:2px;bottom:2px;left:2px;border-radius:22%;background:linear-gradient(145deg,var(--b2),var(--b1) 60%,color-mix(in srgb,var(--b1) 70%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.25),0 3px 10px -2px color-mix(in srgb,var(--glow) 70%,transparent)}
 .blk::after{content:"";position:absolute;left:18%;top:14%;width:35%;height:22%;border-radius:40%;background:rgba(255,255,255,.35)}
 .c .blk{animation:pop .22s ease-out}
 @keyframes pop{0%{transform:scale(.4);opacity:.2}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
@@ -200,7 +200,7 @@ nav svg{width:26px;height:26px}
 </div>
 
 <style>
-.ov{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,15,.66);backdrop-filter:blur(6px)}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,15,.66);backdrop-filter:blur(6px)}
 .ov.on{display:flex;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
 .dlg{width:min(100%,440px);max-height:86vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:24px 20px;text-align:center;animation:dlg .25s ease-out}

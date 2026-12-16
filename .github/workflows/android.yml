@@ -48,5 +48,5 @@ jobs:
           mkdir -p out && cp android/app/build/outputs/apk/release/app-release.apk out/Blockudokus.apk
           FILES="out/Blockudokus.apk"
           if ls shots/*.png >/dev/null 2>&1; then (cd shots && zip -q ../out/screenshots.zip *.png); FILES="$FILES out/screenshots.zip"; fi
-          [ -f shots/log.txt ] && cp shots/log.txt out/emulator-log.txt && FILES="$FILES out/emulator-log.txt"
+          [ -f shots/log.txt ] && cp shots/log.txt out/emulator-log.txt && FILES="$FILES out/emulator-log.txt"; [ -f shots/log2.txt ] && cp shots/log2.txt out/emulator-log2.txt && FILES="$FILES out/emulator-log2.txt"
           gh release create "v$V" $FILES --title "Blockudokus $V" --notes "Blockudokus.apk — установите на телефон Android 7.0 и новее."
