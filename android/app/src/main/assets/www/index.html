@@ -93,8 +93,8 @@ nav svg{width:26px;height:26px}
 .c.boom .blk{animation:boom .38s ease-in forwards}
 @keyframes boom{0%{transform:scale(1);filter:brightness(2)}40%{transform:scale(1.15) rotate(6deg);filter:brightness(2.6)}100%{transform:scale(0) rotate(25deg);opacity:0}}
 .c.hint{box-shadow:inset 0 0 0 3px var(--acc)}
-#tray{width:var(--bw);--bw:min(92vw,54vh,560px);display:grid;grid-template-columns:repeat(3,1fr);height:calc(var(--bw)*.42);margin-top:14px}
-.slot{display:grid;place-items:center;touch-action:none}
+#tray{width:var(--bw);--bw:min(92vw,54vh,560px);display:grid;grid-template-columns:repeat(3,1fr);height:calc(var(--bw)*.5);margin-top:8px}
+.slot{display:grid;place-items:center;touch-action:none;height:100%;cursor:grab}
 .pc{display:grid;gap:0;transition:transform .2s,opacity .2s;touch-action:none;cursor:grab}
 .pc .pb{width:var(--ps);height:var(--ps);position:relative}
 .pc.no{opacity:.35;filter:grayscale(.6)}
@@ -430,7 +430,8 @@ function sparks(set){
 const dragEl=document.createElement('div');dragEl.id='drag';document.body.appendChild(dragEl);
 let D=null,raf=0;
 tray.addEventListener('pointerdown',e=>{
-  const pc=e.target.closest('.pc');if(!pc||!G||G.over)return;
+  // фигуру можно взять, нажав в любом месте её ячейки внизу — не нужно точно попадать по кубикам
+  const sl=e.target.closest('.slot'),pc=sl&&sl.querySelector('.pc');if(!pc||!G||G.over)return;
   e.preventDefault();ensureAudio();
   const i=+pc.dataset.i,k=G.pieces[i];if(!k)return;
   const cs=board.getBoundingClientRect().width/9-0.2;
