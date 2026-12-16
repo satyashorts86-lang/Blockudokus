@@ -7,7 +7,7 @@ sleep 12
 adb exec-out screencap -p > shots/1_home.png
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); X=${W%x*}; Y=${W#*x}
 # «Новая игра» — внизу экрана
-adb shell input tap $((X/2)) $((Y*90/100)); sleep 3
+adb shell input tap $((X/2)) $((Y*78/100)); sleep 3
 adb exec-out screencap -p > shots/2_after_new.png
 adb shell input keyevent 4; sleep 2
 adb exec-out screencap -p > shots/3_back.png

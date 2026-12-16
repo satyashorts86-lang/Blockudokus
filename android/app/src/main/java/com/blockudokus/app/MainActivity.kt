@@ -10,6 +10,7 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.ViewCompat
@@ -30,14 +31,18 @@ class MainActivity : ComponentActivity() {
         web = WebView(this)
         web.setBackgroundColor(Color.parseColor("#070B16"))
         web.overScrollMode = View.OVER_SCROLL_NEVER
-        setContentView(web)
+        // рамка вокруг игры: её отступы держат игру ниже часов и выше кнопок навигации
+        val frame = FrameLayout(this)
+        frame.setBackgroundColor(Color.parseColor("#070B16"))
+        frame.addView(web, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        setContentView(frame)
 
         // игра не залезает под вырез камеры и системные панели
-        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
             val b = insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val extra = (6 * resources.displayMetrics.density).toInt()   // небольшой отступ под часами
             v.setPadding(b.left, b.top + extra, b.right, b.bottom)
-            insets
+            WindowInsetsCompat.CONSUMED
         }
         // панель с часами видна всегда, игра начинается под ней; значки панели — светлые
         WindowInsetsControllerCompat(window, web).isAppearanceLightStatusBars = false
