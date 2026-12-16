@@ -34,11 +34,14 @@ class MainActivity : ComponentActivity() {
 
         // игра не залезает под вырез камеры и системные панели
         ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
-            val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            v.setPadding(b.left, b.top, b.right, b.bottom)
+            val b = insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val extra = (6 * resources.displayMetrics.density).toInt()   // небольшой отступ под часами
+            v.setPadding(b.left, b.top + extra, b.right, b.bottom)
             insets
         }
-        hideBars()
+        // панель с часами видна всегда, игра начинается под ней; значки панели — светлые
+        WindowInsetsControllerCompat(window, web).isAppearanceLightStatusBars = false
+        WindowInsetsControllerCompat(window, web).isAppearanceLightNavigationBars = false
 
         // игра открывается с постоянного адреса — так сохранения (localStorage) надёжно живут между запусками
         val loader = WebViewAssetLoader.Builder()
@@ -73,16 +76,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         })
-    }
-
-    private fun hideBars() {
-        val c = WindowInsetsControllerCompat(window, web)
-        c.hide(WindowInsetsCompat.Type.statusBars())
-        c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus); if (hasFocus) hideBars()
     }
 
     override fun onPause() {
