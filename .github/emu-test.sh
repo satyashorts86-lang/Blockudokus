@@ -15,8 +15,8 @@ adb shell input tap $((X/2)) $((Y*60/100)); sleep 2
 adb exec-out screencap -p > shots/4_tap.png
 adb logcat -d -s BLOCKUDOKUS:I AndroidRuntime:E chromium:E > shots/log.txt || true
 # перетаскиваем первую фигуру на поле и снимаем результат
-adb shell input swipe $((X/6)) $((Y*80/100)) $((X/2)) $((Y*45/100)) 900; sleep 2
+adb shell input swipe $((X/6)) $((Y*84/100)) $((X/2)) $((Y*45/100)) 900; sleep 2
 adb exec-out screencap -p > shots/5_drag.png
-adb shell input swipe $((X/2)) $((Y*80/100)) $((X/3)) $((Y*30/100)) 900; sleep 2
+adb shell input swipe $((X/2)) $((Y*84/100)) $((X/3)) $((Y*30/100)) 900; sleep 2
 adb exec-out screencap -p > shots/6_drag2.png
 adb logcat -d -s BLOCKUDOKUS:I AndroidRuntime:E > shots/log2.txt || true
